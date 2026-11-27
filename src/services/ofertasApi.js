@@ -7,6 +7,11 @@ export function listarOfertasApi() {
   return solicitar("/api/v1/ofertas");
 }
 
+// Solo las ofertas activas y dentro de fecha. Es pública, para la tienda.
+export function listarOfertasVigentesApi() {
+  return solicitar("/api/v1/ofertas/vigentes");
+}
+
 export function crearOfertaApi(oferta) {
   return solicitar("/api/v1/ofertas", { method: "POST", body: JSON.stringify(oferta) });
 }

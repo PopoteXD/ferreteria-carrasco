@@ -5,6 +5,7 @@ import {
   crearOfertaApi,
   eliminarOfertaApi,
   listarOfertasApi,
+  listarOfertasVigentesApi,
   ofertasApiHabilitada,
 } from "../services/ofertasApi";
 import { ofertaVigente, precioConOferta } from "../utils/ofertas";
@@ -44,7 +45,7 @@ export function OfertasProvider({ children }) {
   useEffect(() => {
     if (!ofertasApiHabilitada) return undefined;
     let montado = true;
-    listarOfertasApi()
+    listarOfertasVigentesApi()
       .then((lista) => {
         if (montado) setOfertas(lista);
       })

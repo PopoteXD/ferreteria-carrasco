@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useProductos } from "../context/ProductsContext";
 import { useOfertas } from "../context/OfertasContext";
@@ -29,6 +29,11 @@ function AdminOfertas() {
   const [filtro, setFiltro] = useState("Todas");
   const [mensaje, setMensaje] = useState("");
   const [error, setError] = useState("");
+
+  // El panel necesita todas las ofertas, incluidas vencidas e inactivas.
+  useEffect(() => {
+    recargarOfertas();
+  }, [recargarOfertas]);
 
   const conEstado = ofertas.map((o) => ({ ...o, estado: estadoOferta(o) }));
   const texto = busqueda.trim().toLowerCase();
